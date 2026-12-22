@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bee Drop이 사진 보관함과 Google Drive 권한을 사용하는 목적, 데이터 보관 및 삭제 방법을 안내합니다.">
+  <meta name="referrer" content="no-referrer">
+  <title>개인정보처리방침 · Bee Drop</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Bee Drop</a>
+  <nav aria-label="메인 메뉴">
+    <a href="index.html">앱 소개</a>
+    <a href="mailto:plus82wave@gmail.com">문의</a>
+  </nav>
+</header>
+<main class="policy">
+  <div class="policy-title">
+    <img src="icon.png" width="72" height="72" alt="">
+    <div>
+      <h1>개인정보처리방침</h1>
+      <p>Bee Drop · 시행일 <time datetime="2026-12-22">2026년 12월 22일</time></p>
+    </div>
+  </div>
+  <p>Bee Drop은 사용자가 자동 업로드를 시작하면 iPhone 사진 앱의 ‘브이로그’ 앨범에 있는 동영상 원본을 사용자가 선택한 Google Drive로 직접 전송합니다. 운영자가 별도 서버에 영상이나 Google 계정 정보를 수집해 보관하지 않습니다.</p>
+
+  <section>
+    <h2>처리하는 정보와 사용 목적</h2>
+    <h3>사진 보관함</h3>
+    <p>일반 앨범을 찾거나 만들고 이후 변경을 감지하기 위해 사진 보관함 전체 접근을 요청합니다. 연결한 앨범의 식별자와 이름을 확인한 뒤 숨긴 항목과 사진을 제외한 동영상의 미리보기, 원본, 파일명, 촬영일 또는 수정일, 형식과 크기를 사용합니다. 원본에는 사진 앱에서 잘라 낸 장면이나 위치 정보가 포함될 수 있습니다. iCloud에만 있는 원본은 사진 보관함을 통해 내려받습니다.</p>
+    <h3>Google 로그인</h3>
+    <p>Google 로그인 권한인 <code>openid</code>, <code>email</code>, <code>profile</code>을 통해 계정 식별자, 이메일 주소와 기본 프로필 정보를 받을 수 있습니다. 앱은 식별자와 이메일 주소로 연결된 계정을 확인하고 전송 기록을 구분합니다. Google 로그인 SDK가 기기에서 인증 정보를 관리하고 토큰을 갱신합니다. 앱은 Google 요청에 토큰을 사용하며 Google 비밀번호를 받지 않습니다.</p>
+    <h3>Google Drive</h3>
+    <p><code>drive.file</code> 권한으로 앱이 만들거나 사용자가 이 앱에 접근을 허용한 파일과 폴더를 다룰 수 있습니다. Bee Drop은 ‘내 드라이브’ 아래에 Bee Drop 폴더와 날짜별 폴더를 만들고 동영상 원본과 파일 정보를 업로드합니다. 앱의 폴더와 파일을 찾고 중복을 줄이며 전송 결과를 확인하기 위해 파일 및 폴더 ID, 이름, 크기, 휴지통 상태 등을 조회합니다. 사진 앱 항목의 로컬 식별자를 해시한 값과 폴더 구분값을 Drive의 비공개 앱 속성에 저장합니다.</p>
+  </section>
+
+  <section>
+    <h2>보관 위치와 기간</h2>
+    <ul>
+      <li><strong>기기 내 전송 기록</strong>은 계정 식별자, 연결된 이메일 주소, 앨범 및 영상 정보, Drive 파일 및 폴더 ID, 완료 시각, 오류와 재시도 상태 등을 포함합니다. 계정별 완료 기록은 중복 전송을 막기 위해 로그아웃하거나 계정을 바꾼 뒤에도 앱 데이터에 남습니다. 앱을 삭제하면 기기의 앱 데이터가 삭제됩니다.</li>
+      <li><strong>임시 파일과 업로드 주소</strong>는 중단된 전송을 이어 가는 데 사용합니다. 앱은 기기의 보호된 폴더에 전송용 원본 복사본과 필요한 경우 부분 파일을 만들며, 전송을 마치면 임시 파일과 해당 업로드 주소를 정리합니다. 중단된 전송의 자료는 재시도하거나 앱이 정리할 때까지 남을 수 있습니다. 전송 기록과 임시 파일 폴더는 기기 백업에서 제외합니다.</li>
+      <li><strong>Drive에 올린 영상과 파일 정보</strong>는 사용자의 Google 계정에 저장됩니다. 앨범에서 항목을 빼거나 앱을 삭제해도 Drive의 파일은 유지됩니다. Bee Drop은 사진 보관함의 원본을 삭제하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>데이터 전송과 공유</h2>
+    <p>Google은 로그인과 Drive 저장을 위해 인증 요청, 동영상, 파일 정보 등을 처리합니다. 앱은 Google과 HTTPS로 통신하며 파일을 다른 사용자와 자동으로 공유하지 않습니다. 사용자가 Drive에서 설정한 폴더 공유 권한은 해당 폴더에 올린 영상에도 적용될 수 있습니다.</p>
+    <p>Bee Drop은 광고, 사용자 추적, 데이터 판매 또는 인공지능 모델 학습에 Google 사용자 데이터를 사용하지 않습니다. Bee Drop은 Google API에서 받은 정보를 사용하거나 다른 앱으로 전송할 때 제한적 사용 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>를 준수합니다.</p>
+  </section>
+
+  <section>
+    <h2>권한 해제와 데이터 삭제</h2>
+    <ul>
+      <li><strong>전송 중지</strong>를 원하면 앱 설정에서 자동 업로드를 끄세요. iPhone 설정에서 Bee Drop의 사진 접근 권한도 변경할 수 있습니다.</li>
+      <li><strong>Google 연결 해제</strong>를 원하면 앱에서 로그아웃한 뒤 <a href="https://myaccount.google.com/connections">Google 계정의 서드 파티 연결 관리</a>에서 Bee Drop의 접근 권한을 취소하세요. 로그아웃만으로 Google 권한이 철회되거나 Drive 파일이 삭제되지는 않습니다.</li>
+      <li><strong>기기의 기록</strong>을 지우려면 로그아웃하고 iPhone에서 ‘앱 삭제’를 선택하세요. ‘앱 정리하기’는 문서와 데이터를 남깁니다.</li>
+      <li><strong>업로드한 영상</strong>은 해당 Google 계정의 Drive에서 직접 삭제하고 필요한 경우 휴지통에서도 삭제하세요. 기존 완료 기록은 자동으로 지워지지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>이 웹사이트와 문의</h2>
+    <p>이 안내 사이트에는 별도의 방문 분석 도구나 광고가 없습니다. 사이트를 제공하는 GitHub Pages는 보안을 위해 방문자의 IP 주소 등 접속 정보를 기록할 수 있습니다. 자세한 내용은 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages의 정보 수집 안내</a>에서 확인할 수 있습니다.</p>
+    <p>개인정보 처리와 삭제 방법에 관한 문의는 Bee Drop 운영자에게 <a href="mailto:plus82wave@gmail.com">plus82wave@gmail.com</a>으로 보내 주세요. 문의에 포함된 이메일 주소와 내용은 답변에 사용합니다. 비밀번호, 인증 토큰, 업로드 주소나 개인 영상은 보내지 마세요.</p>
+  </section>
+</main>
+<footer>
+  <a href="index.html">Bee Drop 앱 소개</a>
+  <a href="mailto:plus82wave@gmail.com">plus82wave@gmail.com</a>
+</footer>
+</body>
+</html>

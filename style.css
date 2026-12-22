@@ -1,0 +1,79 @@
+:root {
+  --ink: #170f48;
+  --copy: #494664;
+  --indigo: #3a2a93;
+  --honey: #ffcb41;
+  --rule: #e9e6f1;
+  --page: 58rem;
+  color: var(--ink);
+  background: #fdfcf9;
+  font: 100%/1.8 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+header, footer, main { max-width: var(--page); width: calc(100% - 3rem); margin-inline: auto; }
+header, nav, footer, .policy-title, .hero { display: flex; align-items: center; gap: 1.35rem; }
+header, footer, .hero { justify-content: space-between; }
+header, footer { flex-wrap: wrap; padding: 1.5rem 0; font-weight: 600; font-size: .92rem; }
+header { border-bottom: 1px solid var(--rule); }
+footer { margin-top: 3.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); }
+a { color: var(--indigo); text-underline-offset: .23em; text-decoration-thickness: 1px; }
+header a, footer a { text-decoration: none; color: var(--ink); }
+a:hover { text-decoration: underline; color: #624ac8; }
+a:focus-visible { outline: 3px solid #6752ce; outline-offset: 5px; border-radius: 3px; }
+.brand { font: 800 1.65rem/1.4 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; letter-spacing: -.055em; }
+.brand::after { content: ""; display: inline-block; margin-left: .12em; width: .27em; height: .27em; border-radius: 50%; background: #edab00; }
+h1, h2, h3 { letter-spacing: -.045em; line-height: 1.35; }
+h1 { font-size: clamp(2.15rem, 5.9vw, 3.8rem); line-height: 1.2; font-weight: 800; }
+h2 { font-size: clamp(1.35rem, 3.4vw, 1.65rem); }
+h3 { font-size: 1.13rem; margin-bottom: .45rem; }
+p, li { color: var(--copy); }
+strong { color: var(--ink); }
+p + p { margin-top: .8rem; }
+.hero { gap: 2rem; padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.hero p { font-size: 1.12rem; max-width: 25em; }
+.hero .eyebrow { font-size: .94rem; font-weight: 700; color: var(--indigo); margin-bottom: .9rem; }
+.eyebrow::before { content: ""; display: inline-block; vertical-align: .22em; width: 1.7rem; height: .23rem; margin-right: .6rem; background: var(--honey); }
+.hero h1 { margin-bottom: 1.3rem; }
+.hero-logo { width: 31%; height: auto; border-radius: 23%; margin-right: 4%; box-shadow: 0 20px 42px -16px #2412514a, 0 4px 9px -4px #24125133; }
+.steps { padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+ol { padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.1rem; margin: 1.85rem 0 2.65rem; list-style: none; counter-reset: step; }
+ol li { counter-increment: step; }
+ol li::before { content: counter(step); display: block; width: 2rem; margin-bottom: 1rem; line-height: 2rem; background: var(--honey); border-radius: 50%; text-align: center; color: var(--ink); font-weight: 750; }
+li h3 { color: var(--ink); }
+aside { background: #f2f0fa; padding: clamp(1.3rem, 4vw, 2rem); border-radius: 1.25rem; }
+aside h2 { margin-bottom: .75rem; font-size: 1.25rem; }
+aside a { display: inline-block; margin-top: 1.05rem; font-weight: 650; }
+.policy { max-width: 44rem; }
+.policy-title { margin: 3.3rem 0 1.75rem; }
+.policy-title img { border-radius: 23%; }
+.policy h1 { margin-bottom: .4rem; font-size: clamp(1.55rem, 5vw, 2.4rem); }
+.policy-title p { font-size: .9rem; }
+.policy section { margin-top: 2.2rem; border-top: 1px solid var(--rule); padding-top: 2rem; }
+.policy h2 { margin-bottom: 1rem; font-size: 1.35rem; }
+.policy h3 { margin-top: 1.35rem; font-size: 1.07rem; }
+code { background: #f0eef9; color: var(--indigo); padding: .12em .33em; font: .92em ui-monospace, monospace; border-radius: .3em; }
+ul { padding-left: 1.25rem; }
+ul li::marker { color: #7866c5; }
+ul li + li { margin-top: .85rem; }
+@media (max-width: 43rem) {
+  header, footer, main { width: calc(100% - 2.5rem); }
+  header, footer, nav { gap: .85rem; font-size: .86rem; }
+  .brand { font-size: 1.4rem; }
+  header { padding: 1.1rem 0; }
+  footer { margin-top: 2.45rem; }
+  .hero { flex-direction: column-reverse; gap: 1.55rem; align-items: start; padding: 2.2rem 0; }
+  .hero-logo { width: 6.5rem; }
+  .hero h1 { margin-bottom: 1rem; }
+  .hero p { font-size: 1rem; }
+  .hero .eyebrow { margin-bottom: .6rem; }
+  .steps { padding-top: 2rem; }
+  ol { grid-template-columns: 1fr; gap: 1.5rem; margin: 1.6rem 0 2rem; }
+  ol li { position: relative; padding-left: 2.8rem; }
+  ol li::before { position: absolute; top: -.2rem; left: 0; }
+  .policy-title { margin: 2.35rem 0 1.5rem; gap: 1rem; }
+  .policy-title img { width: 3.25rem; height: 3.25rem; }
+  .policy-title p { font-size: .81rem; }
+}
